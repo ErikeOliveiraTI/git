@@ -1,0 +1,18 @@
+# Arquivos de backup e sincronização (ignorar)
+sync_arquivos/
+sync_rede_para_local/
+logs/
+test_run_sync.py
+
+# Arquivos de sistema Windows
+Application Data/
+Desktop/
+Favorites/
+Links/
+NTUSER.DAT*
+*.blf
+*.regtrans-ms
+*.log
+
+# Diretórios próprios/pessoais
+meses_relatorio_diario/

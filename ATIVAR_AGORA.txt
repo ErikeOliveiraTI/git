@@ -1,0 +1,154 @@
+# 🚀 GUIA RÁPIDO DE ATIVAÇÃO (3 MINUTOS)
+
+## ⚡ ATIVAÇÃO RÁPIDA
+
+### PASSO 1: Execute o teste (30 segundos)
+
+Abra PowerShell e copie/cole:
+
+```powershell
+cd "C:\Users\recep2\Documents\git"
+python agendador_backup_local.py
+```
+
+Você verá:
+```
+===============================================
+🚀 AGENDADOR INICIADO
+===============================================
+Horário sincronização: 08:00
+Horário backup:        18:00
+...
+```
+
+Pressione **Ctrl+C** para parar (esperado).
+
+**✓ Se não há erro → Continue para Passo 2**
+
+---
+
+### PASSO 2: Ativar na Startup (1 minuto)
+
+Abra PowerShell e copie/cole:
+
+```powershell
+$startup = "C:\Users\recep2\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
+if (!(Test-Path $startup)) { mkdir $startup }
+Copy-Item "C:\Users\recep2\Documents\git\iniciar_agendador.bat" -Destination $startup
+echo "✓ Startup ativado!"
+```
+
+**✓ Startup configurado → Continue para Passo 3**
+
+---
+
+### PASSO 3: Reiniciar (30 segundos)
+
+```powershell
+Restart-Computer
+```
+
+**✓ Pronto! Agendador iniciará automaticamente**
+
+---
+
+## 📋 DEPOIS QUE REINICIAR
+
+### ✅ Verificação automática
+
+Após reiniciar, o agendador estará rodando **automaticamente**:
+
+- **08:00** → Sincroniza arquivos
+- **18:00** → Faz backup com data
+
+Você **não vai ver nada** (é silencioso).
+
+### ✅ Como confirmar que está funcionando
+
+**HOJE (primeiro dia):**
+```powershell
+# Às 18:00, procure por:
+ls "C:\Users\recep2\Documents\git\backups"
+
+# Deve ter: pasta com data atual
+dir
+# Ex: 03 FEV (se hoje é 03 de fevereiro)
+```
+
+**AMANHÃ (segundo dia):**
+```powershell
+# Às 08:00, procure por:
+ls "C:\Users\recep2\Documents\git\sync_arquivos"
+
+# Deve ter arquivos/pastas sincronizadas
+# Às 18:00, nova pasta de backup
+
+ls "C:\Users\recep2\Documents\git\backups"
+# Ex: 03 FEV, 04 FEV (2 pastas)
+```
+
+---
+
+## 🔍 COMO VERIFICAR LOGS (Se quer saber o que aconteceu)
+
+```powershell
+# Ver logs de hoje:
+notepad "C:\Users\recep2\Documents\git\logs\agendador_2026-02-03.log"
+
+# Ou via PowerShell:
+Get-Content "C:\Users\recep2\Documents\git\logs\agendador_2026-02-03.log" -Tail 50
+```
+
+---
+
+## 📁 ONDE ENCONTRAR OS ARQUIVOS
+
+| Tipo | Local |
+|------|-------|
+| **Scripts** | `C:\Users\recep2\Documents\git\` |
+| **Sincronizados** | `C:\Users\recep2\Documents\git\sync_arquivos\` |
+| **Backups** | `C:\Users\recep2\Documents\git\backups\` |
+| **Logs** | `C:\Users\recep2\Documents\git\logs\` |
+
+---
+
+## 🎯 PRONTO!
+
+Tudo está configurado. Você está pronto!
+
+```
+✅ Agendador criado
+✅ Startup configurado
+✅ Pronto para usar
+```
+
+Após reiniciar, tudo funciona automaticamente.
+
+---
+
+## 🚨 SE ALGO DER ERRADO
+
+### Teste manualmente:
+
+```powershell
+# Sincronizar agora:
+python "C:\Users\recep2\Documents\git\sincronizador_rede.py" --once
+
+# Fazer backup agora:
+python "C:\Users\recep2\Documents\git\executar_backup_local.py"
+```
+
+### Se rede não funciona:
+
+```powershell
+# Testar acesso:
+ls z:\
+
+# Se erro: contate TI
+```
+
+---
+
+**Tempo total de setup: ~3 minutos**
+
+**Resultado: Automação 100% pronta**
