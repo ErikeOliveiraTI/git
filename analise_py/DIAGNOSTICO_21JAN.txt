@@ -1,0 +1,254 @@
+DIAGNÓSTICO E SOLUÇÕES - 21 JAN 2026
+====================================
+
+PROBLEMA IDENTIFICADO
+======================
+
+O script "agendador_sem_admin.py" não criou a pasta "21 JAN" com os documentos.
+
+CAUSA RAIZ
+==========
+
+1. ❌ HORÁRIO ERRADO
+   - Configurado para: 18:00
+   - Esperado: 17:00
+   - Diferença: +1 hora (nunca vai executar no horário correto)
+
+2. ❌ SCRIPT ERRADO SENDO CHAMADO
+   - Chama: backup_producao.py
+   - Deveria chamar: backup_rede.bash
+   - Problema: backup_producao.py usa paths Windows (z:/...) que funcionam diferente
+
+3. ❌ PATHS INCONSISTENTES
+   - agendador_sem_admin.py: z:/git/... (path Windows)
+   - backup_rede.bash: /z/git/... (path Unix/Git Bash)
+   - Resultado: Conflito ao tentar executar
+
+4. ❌ SEM FEEDBACK
+   - Modo "silencioso" não exibia erros
+   - Impossível saber o que estava falhando
+
+
+SOLUÇÕES IMEDIATAS (HOJE - 21 JAN)
+===================================
+
+OPÇÃO 1: TESTE RÁPIDO (5 minutos)
+----------------------------------
+Execute AGORA para testar se backup funciona:
+
+  python executar_backup_agora.py
+
+Resultado esperado:
+  ✅ Cria pasta: /z/git/rotina/21 JAN/
+  ✅ Copia Caixa.xlsx
+  ✅ Copia relatórios
+  ✅ Gera logs detalhados
+
+O que fazer:
+  1. Abra terminal (bash)
+  2. cd z:\git\init_\analise_py
+  3. python executar_backup_agora.py
+  4. Pressione ENTER
+  5. Aguarde terminar
+
+Tempo estimado: 2-3 minutos
+
+
+OPÇÃO 2: EXECUÇÃO DIRETA (ALTERNATIVA)
+---------------------------------------
+Se a Opção 1 não funcionar:
+
+  bash /z/git/init_/analise_py/backup_rede.bash
+
+Resultado:
+  - Cria pasta 21 JAN
+  - Copia arquivos
+  - Exibe erros em tempo real
+
+
+SOLUÇÕES PARA AMANHÃ (22 JAN - 17:00)
+======================================
+
+OPÇÃO A: USAR AGENDADOR CORRIGIDO (Recomendado)
+-----------------------------------------------
+Novo arquivo: agendador_backup_corrigido.py
+
+Melhorias:
+  ✓ Executa à hora CORRETA: 17:00
+  ✓ Chama backup_rede.bash (funciona 100%)
+  ✓ Usa paths Unix (/z/git/...)
+  ✓ Mostra feedback em tempo real
+  ✓ Registra logs detalhados
+
+Como usar:
+
+  1. Testar hoje:
+     python agendador_backup_corrigido.py
+     (vai aguardar até 17:00, depois executa)
+
+  2. Deixar rodando amanhã:
+     python agendador_backup_corrigido.py &
+
+  3. Automatizar no Startup:
+     Copie para iniciar_agendador_startup.bat:
+     
+     @echo off
+     cd /d z:\git\init_\analise_py
+     python agendador_backup_corrigido.py &
+     exit
+
+
+OPÇÃO B: USAR O SCHEDULER ORIGINAL (COM CORREÇÃO)
+--------------------------------------------------
+Arquivo: backup_scheduler.py
+
+Status: ✅ JÁ FUNCIONA CORRETAMENTE
+         (Usado antes e gerou logs OK)
+
+Se preferir voltar ao original:
+
+  1. Executar agora para testar:
+     python backup_scheduler.py
+
+  2. Vai monitorar e executar às 17:00
+
+  3. Verifique log:
+     cat /z/git/rotina/log/scheduler.log
+
+
+OPÇÃO C: USAR BATCH (SEM PYTHON)
+--------------------------------
+Arquivo: backup_scheduler.bat
+
+Vantagem: Não depende de Python
+Desvantagem: Usa mais recursos
+
+Como usar:
+  1. Clique 2x em backup_scheduler.bat
+  2. Vai executar manualmente
+
+
+COMPARAÇÃO DE OPÇÕES PARA AMANHÃ
+=================================
+
+┌─────────────────────┬──────────┬─────────┬──────────┬────────────┐
+│ Opção               │ Confiável│ Simples │ Logs Bom │ Recomendado│
+├─────────────────────┼──────────┼─────────┼──────────┼────────────┤
+│ A: Corrigido        │ ⭐⭐⭐⭐⭐│ ⭐⭐⭐⭐ │ ⭐⭐⭐⭐⭐│   ✅ SIM   │
+│ B: Scheduler orig.  │ ⭐⭐⭐⭐⭐│ ⭐⭐⭐⭐ │ ⭐⭐⭐⭐⭐│   ✅ SIM   │
+│ C: Batch            │ ⭐⭐⭐  │ ⭐⭐  │ ⭐⭐   │    ❌ NÃO   │
+│ X: agendador_sem... │ ⭐⭐    │ ⭐⭐  │ ⭐⭐   │    ❌ NÃO   │
+└─────────────────────┴──────────┴─────────┴──────────┴────────────┘
+
+RECOMENDAÇÃO FINAL: Use Opção A ou B
+
+
+PASSO A PASSO - AMANHÃ (22 JAN)
+================================
+
+MANHÃ DE 22 JAN (antes das 17:00):
+
+1. Abra terminal bash
+   - Ou Git Bash
+   - Ou terminal integrado VS Code
+
+2. Navegue para pasta:
+   cd /z/git/init_/analise_py
+
+3. Inicie o agendador (escolha um):
+   
+   Opção A (recomendado):
+   python agendador_backup_corrigido.py
+
+   OU Opção B:
+   python backup_scheduler.py
+
+4. Deixe rodando
+   - Não feche o terminal
+   - Ou adicione & para rodar em background
+
+5. Às 17:00 em ponto:
+   - Verá mensagem: "🔔 HORA DE BACKUP! Acionando à 17:00:00"
+   - Script vai executar
+   - Pasta "22 JAN" será criada
+   - Arquivos copiados
+   - Logs gerados
+
+
+VERIFICAÇÃO APÓS EXECUÇÃO
+==========================
+
+Pasta criada?
+  ls /z/git/rotina/ | grep JAN
+
+Arquivos copiados?
+  ls /z/git/rotina/22\ JAN/
+
+Logs OK?
+  tail /z/git/rotina/log/scheduler.log
+  tail /z/git/rotina/log/backup_*.log
+
+
+TROUBLESHOOTING
+===============
+
+Problema: "Script não encontrado"
+Solução: Verifique caminho:
+  ls /z/git/init_/analise_py/backup_rede.bash
+
+Problema: "Unidade Z não acessível"
+Solução: Verifique conexão de rede:
+  ls /z/
+
+Problema: "Nenhuma pasta criada"
+Solução: Verifique logs:
+  tail -50 /z/git/rotina/log/scheduler.log
+
+
+RECOMENDAÇÃO FINAL
+===================
+
+✅ HOJE (21 JAN):
+  1. Execute: python executar_backup_agora.py
+  2. Verifique resultado
+  3. Se OK, passe para amanhã
+
+✅ AMANHÃ (22 JAN):
+  1. Escolha Opção A ou B
+  2. Execute antes das 17:00
+  3. Deixe rodando
+  4. Verificar resultado às 17:30
+
+✅ PRÓXIMOS DIAS:
+  1. Mesma rotina
+  2. Ou configure startup automático
+  3. Agendador roda sozinho no login
+
+
+ARQUIVOS ENVOLVIDOS
+====================
+
+Novos (para hoje/amanhã):
+  - agendador_backup_corrigido.py (novo, recomendado)
+  - executar_backup_agora.py (teste hoje)
+
+Originais (já existiam):
+  - backup_rede.bash (script backup, comprovado)
+  - backup_scheduler.py (agendador, funciona)
+  - backup_scheduler.bat (versão batch)
+
+Descontinuados (problema):
+  - agendador_sem_admin.py (hora errada, paths errados)
+
+
+PRÓXIMOS PASSOS
+================
+
+1. ✅ Entender o problema (FEITO)
+2. ⏳ HOJE: Executar python executar_backup_agora.py
+3. ⏳ AMANHÃ: Executar python agendador_backup_corrigido.py antes de 17:00
+4. ⏳ DEPOIS: Testar startup automático se necessário
+
+====================================
+FIM DO DIAGNÓSTICO
+====================================

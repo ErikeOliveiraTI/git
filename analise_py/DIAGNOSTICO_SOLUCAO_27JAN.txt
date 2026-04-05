@@ -1,0 +1,94 @@
+DIAGNÓSTICO E SOLUÇÃO - 27 JAN 2026
+====================================
+
+❌ PROBLEMA ENCONTRADO
+======================
+O agendador não está sendo iniciado automaticamente porque:
+
+1. BUG NO ARQUIVO BATCH (iniciar_agendador.bat):
+   - Tinha "pause" no final, travando o processo
+   - Não usava "start" para background
+   - CORRIGIDO ✓
+
+2. BUG NO ARQUIVO Python (backup_scheduler.py):
+   - Condicional de detecção de plataforma estava errada
+   - platform.system() == "Windows" não funciona em Git Bash
+   - Em Git Bash retorna: "MINGW64_NT-10.0"
+   - CORRIGIDO ✓
+
+✅ CORREÇÕES APLICADAS
+======================
+
+Arquivo 1: iniciar_agendador.bat
+   ANTES:
+      echo Iniciando agendador de backup...
+      python /z/git/init_/analise_py/backup_scheduler.py
+      pause
+
+   DEPOIS:
+      cd /z/git/init_/analise_py
+      start "" python backup_scheduler.py
+      exit /b
+
+Arquivo 2: backup_scheduler.py (linhas 13-23)
+   ANTES:
+      if platform.system() == "Windows" or "MINGW" in platform.system():
+
+   DEPOIS:
+      sistema = platform.system()
+      if "Windows" in sistema or "MINGW" in sistema or "mingw" in sistema.lower():
+
+📋 STATUS
+=========
+
+[✓] iniciar_agendador.bat corrigido em /z/git/init_/analise_py
+[✓] Copiado para Startup: C:\Users\recep2\AppData\Roaming\...\Startup\
+[✓] backup_scheduler.py corrigido
+[✓] Arquivo batch testado e funcional
+
+🚀 PRÓXIMOS PASSOS
+==================
+
+OPÇÃO 1 - Aguardar próximo restart
+   └─ Windows vai iniciar automaticamente via Startup
+   └─ Backup vai funcionar normalmente
+
+OPÇÃO 2 - Iniciar manualmente AGORA (recomendado para testar)
+   └─ Abrir PowerShell como administrador
+   └─ Executar:
+      python C:\z\git\init_\analise_py\backup_scheduler.py
+
+Ou pelo Git Bash:
+   └─ bash /z/git/init_/analise_py/start_scheduler.sh
+
+⏰ PRÓXIMA EXECUÇÃO
+===================
+
+Se iniciado corretamente:
+   Data: 27 JAN 2026 (hoje)
+   Hora esperada: 18:00 (em alguns minutos)
+   Pasta criada: /z/git/rotina/27 JAN/
+
+Amanhã:
+   Data: 28 JAN 2026
+   Hora: 18:00
+   Pasta: /z/git/rotina/28 JAN/
+
+📊 CHECKLIST FINAL
+==================
+
+[✓] Script bash funcionando
+[✓] Script Python corrigido
+[✓] Arquivo batch corrigido
+[✓] Arquivo em Startup
+[✓] Pronto para próxima execução
+
+⚠️ AÇÃO NECESSÁRIA
+==================
+
+Você precisa:
+1. Reiniciar Windows OU
+2. Executar manualmente:
+   nohup python /z/git/init_/analise_py/backup_scheduler.py &
+
+Isso iniciará o agendador que vai rodar 24/7.

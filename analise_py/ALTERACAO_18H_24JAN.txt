@@ -1,0 +1,87 @@
+ALTERACAO DE HORARIO - 24 JAN 2026 (17:49)
+===========================================
+
+✅ ALTERACAO REALIZADA
+=====================
+
+Horário anterior: 17:00 (5 PM)
+Horário novo: 18:00 (6 PM)
+
+Motivo: Já havia passado as 17:00, então scheduler foi reconfigurado para executar hoje às 18:00
+
+Arquivo modificado: backup_scheduler.py
+Linhas alteradas: 94 e 100
+
+
+✅ SCHEDULER REINICIADO
+=======================
+
+Status: ATIVO
+Horário: 18:00 (6 PM)
+Processo: python backup_scheduler.py
+Terminal: Background
+
+Próxima execução: 24 JAN às 18:00 (em ~10 minutos)
+
+Log de confirmacao:
+[2026-01-24 17:49:04] Execução diária: 18:00 (6 PM)
+
+
+RESULTADO ESPERADO HOJE (24 JAN)
+================================
+
+Às 18:00 (hoje, em breve):
+  ✓ Pasta "24 JAN" será criada em: /z/git/rotina/24 JAN/
+  ✓ Arquivos serão copiados de Z:\
+  ✓ Log será gerado em: /z/git/rotina/log/backup_2026-01-24.log
+
+Como verificar (após 18:00):
+  cat /z/git/rotina/log/backup_2026-01-24.log
+  ls /z/git/rotina/24\ JAN/
+
+
+INFORMACAO IMPORTANTE: DEIXAR PC ABERTO?
+========================================
+
+RESPOSTA: NÃO É NECESSÁRIO deixar a área de trabalho aberta!
+
+Por quê?
+  - O scheduler está rodando em BACKGROUND
+  - Pode usar o PC normalmente, fechar programas, etc
+  - O processo continua monitorando em segundo plano
+  - Às 18:00 executa automaticamente (mesmo com PC em uso)
+
+AMANHA E PROXIMOS DIAS
+======================
+
+Nao precisa fazer nada manual:
+
+1. Ao fazer LOGIN no Windows:
+   → Arquivo "Agendador_Backup.bat" na pasta Startup inicia automaticamente
+   → scheduler começa a monitorar em background
+
+2. Às 18:00 TODOS OS DIAS:
+   → Backup executa automaticamente
+   → Pasta diária é criada com os arquivos
+
+3. PC pode estar:
+   - ✓ Em uso (digitando, navegando, etc)
+   - ✓ Minimizado
+   - ✓ Na área de trabalho
+   - ✓ Com outros programas abertos
+
+SO NAO PODE estar:
+   - ✗ Desligado
+   - ✗ Em modo sleep/hibernacao
+   - ✗ Sem conexao de rede
+
+
+RESUMO FINAL
+============
+
+✓ Hoje (24 JAN): Executará às 18:00
+✓ Amanhã e proximos dias: Automático via Startup
+✓ Nao precisa deixar aberto: Roda em background
+✓ Apenas garanta que PC está LIGADO em rede
+
+====================================

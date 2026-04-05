@@ -1,0 +1,28 @@
+# Dependências do Projeto - Data Warehouse com Sistema de Backup
+# Instalar com: pip install -r requirements.txt
+
+# Core Data Science & Processing
+pandas>=1.3.0
+numpy>=1.20.0
+openpyxl>=3.5.0  # Para ler/escrever arquivos Excel
+
+# Web Framework & API
+flask>=2.0.0
+flask-cors>=3.0.10  # CORS para API REST
+
+# Banco de Dados
+sqlite3  # Incluído no Python, apenas para referência
+
+# Logging & Monitoring
+python-dateutil>=2.8.2
+
+# Development & Testing (opcional)
+pytest>=6.0.0
+pytest-cov>=2.12.0
+
+# Data Visualization (opcional para futuros dashboards)
+matplotlib>=3.3.0
+seaborn>=0.11.0
+
+# CLI & Utilities (opcional)
+click>=8.0.0

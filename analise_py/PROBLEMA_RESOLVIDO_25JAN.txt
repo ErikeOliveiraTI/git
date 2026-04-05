@@ -1,0 +1,57 @@
+PROBLEMA RESOLVIDO - 25 JAN 2026
+================================
+
+❌ PROBLEMA ENCONTRADO
+======================
+Arquivo Caixa.xlsx não era copiado para a pasta de backup.
+
+📋 ANÁLISE
+==========
+1. Script estava procurando: /z/Caixa.xlsx (não existe)
+2. Arquivo real localizado em: /z/Caixa_1.xlsx
+3. Relatórios estavam sendo copiados normalmente ✓
+4. Pasta diária estava sendo criada corretamente ✓
+
+✅ SOLUÇÃO IMPLEMENTADA
+=======================
+Arquivo: backup_rede.bash
+Linha 79-81: Atualizado caminho do arquivo
+- De: CAIXA="$MOUNT_POINT/Caixa.xlsx"
+- Para: CAIXA="$MOUNT_POINT/Caixa_1.xlsx"
+
+Linha 84: Mensagem de aviso em vez de erro
+- De: echo "ERRO: Arquivo Caixa.xlsx não encontrado..."
+- Para: echo "AVISO: Arquivo Caixa_1.xlsx não encontrado..."
+
+Linha 88-89: Mensagens atualizadas
+- De: echo "Copiando Caixa.xlsx..."
+- Para: echo "Copiando Caixa_1.xlsx..."
+
+📊 TESTE REALIZADO
+===================
+✓ Pasta criada: /z/git/rotina/25 JAN/
+✓ Caixa_1.xlsx copiado: 60 KB
+✓ Relatórios copiados: 25+ arquivos (~7 MB)
+✓ Total de arquivos: 26+
+✓ Log registrado corretamente
+
+Output do log:
+  Copiando Caixa_1.xlsx...
+  Caixa_1.xlsx copiado com sucesso.
+  Copiando relatórios...
+  Relatórios copiados com sucesso.
+
+🚀 STATUS FINAL
+===============
+[✓] Script corrigido
+[✓] Arquivo correto identificado
+[✓] Teste manual bem-sucedido
+[✓] Pronto para próxima execução automática
+
+⏰ PRÓXIMA EXECUÇÃO
+===================
+Data: 26 JAN 2026
+Hora: 18:00
+Local: Automático via scheduler
+
+Pasta criada: /z/git/rotina/26 JAN/
